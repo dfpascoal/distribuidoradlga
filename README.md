@@ -1,58 +1,166 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# DistribuidoraDLGA
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistema web CRUD para gestão de uma distribuidora de produtos escolares, desenvolvido em PHP com Laravel.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Tecnologias
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- PHP 8.3
+- Laravel 13
+- MySQL
+- Blade + Bootstrap 5
+- MAMP (servidor local)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Requisitos
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- [MAMP](https://www.mamp.info/) instalado e rodando (Apache + MySQL ativos)
+- PHP 8.3 no PATH do sistema
+- Composer instalado
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Como rodar o projeto
 
-## Agentic Development
+### 1. Inicie o MAMP
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Abra o MAMP e clique em **Start**. Certifique-se de que os dois semáforos (Apache e MySQL) estão verdes.
+
+---
+
+### 2. Clone o repositório
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/dfpascoal/distribuidoradlga.git
+cd distribuidoradlga
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+### 3. Instale as dependências PHP
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+composer install
+```
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. Instale as dependências JavaScript
 
-## Security Vulnerabilities
+```bash
+npm install
+npm run build
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+### 5. Configure o ambiente
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Copie o arquivo de exemplo e gere a chave da aplicação:
+
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+Abra o arquivo `.env` e configure a conexão com o banco:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=distribuidoradlga
+DB_USERNAME=root
+DB_PASSWORD=root
+```
+
+> A senha padrão do MySQL no MAMP é `root`. Ajuste se necessário.
+
+---
+
+### 6. Crie o banco de dados
+
+Acesse o **phpMyAdmin** em `http://localhost/phpMyAdmin` e crie um banco chamado `distribuidoradlga` com collation `utf8mb4_unicode_ci`.
+
+---
+
+### 7. Execute as migrations
+
+```bash
+php artisan migrate
+```
+
+---
+
+### 8. Crie o link de storage (para upload de logo)
+
+```bash
+php artisan storage:link
+```
+
+---
+
+### 9. Crie o usuário administrador
+
+```bash
+php artisan db:seed
+```
+
+---
+
+### 10. Inicie o servidor
+
+```bash
+php artisan serve
+```
+
+Acesse no navegador: **http://localhost:8000**
+
+---
+
+## Credenciais de acesso
+
+| Campo | Valor |
+|-------|-------|
+| E-mail | `admin@distribuidoradlga.com` |
+| Senha  | `admin123` |
+
+---
+
+## Módulos do sistema
+
+| Módulo | Descrição |
+|--------|-----------|
+| Dashboard | Resumo geral com cards de indicadores |
+| Fornecedores | CRUD de fornecedores dos produtos |
+| Escolas | CRUD das escolas atendidas |
+| Distribuidora | Cadastro dos dados da distribuidora |
+| Produtos | CRUD de produtos com controle de estoque |
+| Pedidos | Registro de pedidos com múltiplos produtos |
+| Recibo | Geração e impressão de recibo por pedido |
+
+---
+
+## Estrutura do projeto
+
+```
+app/
+  Http/Controllers/   → Controllers de cada módulo
+  Models/             → Models com relacionamentos
+database/
+  migrations/         → Estrutura das tabelas
+resources/
+  views/              → Telas em Blade + Bootstrap 5
+routes/
+  web.php             → Todas as rotas do sistema
+```
+
+---
+
+## Autor
+
+Artenio Felix Oliveira de Albuquerque  
+Centro Universitário Maurício de Nassau — Campus Parnaíba  
+Disciplina: Framework Back-end — 2026

@@ -1,0 +1,51 @@
+<x-guest-layout>
+    @if (session('status'))
+        <div class="alert alert-success mb-3">{{ session('status') }}</div>
+    @endif
+
+    <form method="POST" action="{{ route('login') }}">
+        @csrf
+
+        <div class="mb-3">
+            <label for="email" class="form-label fw-semibold">E-mail</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <input type="email"
+                       class="form-control @error('email') is-invalid @enderror"
+                       id="email" name="email"
+                       value="{{ old('email') }}"
+                       placeholder="seu@email.com"
+                       required autofocus>
+                @error('email')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label for="password" class="form-label fw-semibold">Senha</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                <input type="password"
+                       class="form-control @error('password') is-invalid @enderror"
+                       id="password" name="password"
+                       placeholder="••••••••"
+                       required>
+                @error('password')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+        </div>
+
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="remember" name="remember">
+            <label class="form-check-label" for="remember">Lembrar-me</label>
+        </div>
+
+        <div class="d-grid">
+            <button type="submit" class="btn btn-primary btn-login text-white py-2">
+                <i class="bi bi-box-arrow-in-right me-1"></i> Entrar
+            </button>
+        </div>
+    </form>
+</x-guest-layout>
