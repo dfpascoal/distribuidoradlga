@@ -157,6 +157,13 @@ routes/
   web.php             → Todas as rotas do sistema
 ```
 
+## Para criar um Observer, você roda esse comando no terminal:
+```php artisan make:observer ProdutoObserver --model=Produto
+---
+
+## Implementando Events e Listeners no Laravel
+```php artisan make:event PedidoRealizado
+php artisan make:listener EnviarEmailConfirmacao --event=PedidoRealizado```
 ---
 
 ## Autor
